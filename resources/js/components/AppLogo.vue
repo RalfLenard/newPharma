@@ -7,12 +7,12 @@ const name = usePage().props.name;
 
 <template>
     <div
-        class="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground"
+        class="flex size-10 shrink-0 items-center justify-center group-data-[collapsible=icon]:size-8"
     >
-        <AppLogoIcon class="size-5 fill-current text-white dark:text-black" />
+        <AppLogoIcon class="size-full" />
     </div>
-    <div class="ml-1 grid flex-1 text-left text-sm">
-        <span class="mb-0.5 truncate leading-tight font-semibold">{{
+    <div class="ml-1 grid flex-1 text-left">
+        <span class="truncate text-base leading-tight font-semibold">{{
             name
         }}</span>
     </div>

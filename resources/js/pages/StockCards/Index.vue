@@ -3,6 +3,7 @@ import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { Head, Link } from '@inertiajs/vue3'
 import { Printer, Download, ChevronDown, Search, RotateCcw, Package, History } from '@lucide/vue'
 import Pagination from '@/components/Pharmacy/Pagination.vue'
+import SuccessMessage from '@/components/SuccessMessage.vue'
 
 const props = defineProps({
     items: { type: Array, default: () => [] },
@@ -391,6 +392,7 @@ const inputClass =
 
 <template>
     <Head title="Stock card" />
+    <SuccessMessage />
 
     <div class="flex w-full flex-col gap-6 p-4 md:p-6">
         <!-- Header -->

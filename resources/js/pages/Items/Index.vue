@@ -8,6 +8,7 @@ import {
     ChevronDown,
 } from '@lucide/vue'
 import ItemNameSelect from '@/components/ItemNameSelect.vue'
+import SuccessMessage from '@/components/SuccessMessage.vue'
 
 const props = defineProps({
     items: Object, // Laravel paginator: { data, links, total, from, to, last_page }
@@ -534,6 +535,7 @@ const inputClass =
 
 <template>
     <Head title="Items" />
+    <SuccessMessage />
 
     <div class="flex w-full flex-col gap-6 p-4 md:p-6">
         <!-- Header -->
@@ -568,24 +570,6 @@ const inputClass =
                     Add item
                 </button>
             </div>
-        </div>
-
-        <!-- Flash messages -->
-        <div
-            v-if="flash.success"
-            class="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400"
-            role="status"
-        >
-            <CheckCircle2 class="size-4 shrink-0" />
-            {{ flash.success }}
-        </div>
-        <div
-            v-if="flash.error"
-            class="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-            role="alert"
-        >
-            <AlertCircle class="size-4 shrink-0" />
-            {{ flash.error }}
         </div>
 
         <!-- Alert cards -->

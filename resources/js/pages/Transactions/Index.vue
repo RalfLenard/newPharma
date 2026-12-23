@@ -7,6 +7,7 @@ import {
 } from '@lucide/vue'
 import EditTxnModal from '@/components/Pharmacy/modals/Edittxnmodal.vue'
 import StockModal from '@/components/Pharmacy/modals/StockModal.vue'
+import SuccessMessage from '@/components/SuccessMessage.vue'
 
 const props = defineProps({
     transactions: Object, // Laravel paginator: { data, links, total, from, to, last_page }
@@ -143,6 +144,7 @@ const selectClass =
 
 <template>
     <Head title="Transaction log" />
+    <SuccessMessage />
 
     <div class="flex w-full flex-col gap-6 p-4 md:p-6">
         <!-- Header -->

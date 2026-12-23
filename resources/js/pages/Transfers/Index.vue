@@ -1,6 +1,7 @@
 <script setup>
 import { Head, router } from '@inertiajs/vue3'
 import TransfersTable from '@/components/Pharmacy/TransfersTable.vue'
+import SuccessMessage from '@/components/SuccessMessage.vue'
 
 defineProps({
     transfers: { type: Array, default: () => [] },
@@ -14,6 +15,6 @@ function refresh() {
 
 <template>
     <Head title="Item transfers" />
-
+    <SuccessMessage />
     <TransfersTable :transfers="transfers" :items="items" @refresh="refresh" />
 </template>

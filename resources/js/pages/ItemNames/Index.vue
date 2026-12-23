@@ -2,6 +2,7 @@
 import { ref, watch, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3'
 import { Search, Plus, Pencil, Trash2, X, CheckCircle2, AlertCircle } from '@lucide/vue'
+import SuccessMessage from '@/components/SuccessMessage.vue'
 
 const props = defineProps({
     itemNames: Object,
@@ -120,6 +121,7 @@ function cleanLabel(label) {
 
 <template>
     <Head title="Item names" />
+    <SuccessMessage />
 
     <div class="flex w-full flex-col gap-6 p-4 md:p-6">
         <!-- Header -->
@@ -140,23 +142,6 @@ function cleanLabel(label) {
             </button>
         </div>
 
-        <!-- Flash messages -->
-        <div
-            v-if="flash.success"
-            class="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-400"
-            role="status"
-        >
-            <CheckCircle2 class="size-4 shrink-0" />
-            {{ flash.success }}
-        </div>
-        <div
-            v-if="flash.error"
-            class="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
-            role="alert"
-        >
-            <AlertCircle class="size-4 shrink-0" />
-            {{ flash.error }}
-        </div>
 
         <!-- Table card -->
         <div class="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
